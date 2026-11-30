@@ -5,147 +5,202 @@ import { buttonVariants } from '../components/ui/button';
 import { cn } from '../lib/utils';
 import { Badge } from '../components/ui/badge';
 import { Card, CardContent } from '../components/ui/card';
-import { ArrowRight, MessageSquare, Shield, Database, Zap, Wifi } from 'lucide-react';
+import { ArrowRight, MessageSquare, Shield, Database, Sparkles, Wifi } from 'lucide-react';
 
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
 };
 
 const features = [
   {
     icon: Shield,
     title: 'Auth Ready',
-    desc: 'JWT-based login & registration with bcrypt password hashing.',
-    color: 'text-blue-400',
-    bg: 'bg-blue-400/10',
+    desc: 'JWT-based sign in and registration backed by bcrypt password hashing.',
+    color: 'text-[#007AFF] dark:text-[#0A84FF]',
+    bg: 'bg-[#007AFF]/10 dark:bg-[#0A84FF]/15',
   },
   {
     icon: Wifi,
-    title: 'Real-time Chat',
-    desc: 'Socket.io powered live messaging with rooms & typing indicators.',
-    color: 'text-green-400',
-    bg: 'bg-green-400/10',
+    title: 'Real-Time Messages',
+    desc: 'Socket.io powered live rooms, presence tracking, and typing indicators.',
+    color: 'text-[#34C759] dark:text-[#30D158]',
+    bg: 'bg-[#34C759]/12 dark:bg-[#30D158]/15',
   },
   {
     icon: Database,
-    title: 'MongoDB Models',
-    desc: 'User & Message schemas with Mongoose, fully typed.',
-    color: 'text-orange-400',
-    bg: 'bg-orange-400/10',
+    title: 'MongoDB Schemas',
+    desc: 'Structured User and Message models with Mongoose and typed API responses.',
+    color: 'text-[#FF9500] dark:text-[#FF9F0A]',
+    bg: 'bg-[#FF9500]/12 dark:bg-[#FF9F0A]/15',
   },
 ];
 
 const stack = [
-  { label: 'React + TypeScript', variant: 'secondary' as const },
-  { label: 'Tailwind CSS', variant: 'secondary' as const },
-  { label: 'shadcn/ui', variant: 'secondary' as const },
-  { label: 'Framer Motion', variant: 'secondary' as const },
-  { label: 'Node.js + Express', variant: 'secondary' as const },
-  { label: 'MongoDB', variant: 'secondary' as const },
-  { label: 'Socket.io', variant: 'secondary' as const },
+  'React + TypeScript',
+  'Tailwind CSS',
+  'Base UI',
+  'Framer Motion',
+  'Node.js + Express',
+  'MongoDB',
+  'Socket.io',
 ];
 
 const HomePage = () => {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-[calc(100vh-57px)] flex flex-col items-center justify-center px-4 py-16">
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="w-full max-w-3xl text-center space-y-6"
-      >
-        {/* Badge */}
-        <motion.div variants={item}>
-          <Badge variant="secondary" className="px-3 py-1 text-xs font-medium gap-1.5">
-            <Zap className="w-3 h-3" />
-            Hackathon Starter Kit
-          </Badge>
+    <div className="relative min-h-[calc(100vh-56px)] overflow-hidden bg-background">
+      {/* Subtle Apple-style ambient radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-24 h-[440px] bg-[radial-gradient(ellipse_at_top,rgba(0,113,227,0.08),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(10,132,255,0.16),transparent_65%)]"
+      />
+
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 py-16 sm:px-6 sm:py-24">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="w-full max-w-3xl space-y-6 text-center"
+        >
+          {/* Eyebrow Pill */}
+          <motion.div variants={item}>
+            <Badge
+              variant="secondary"
+              className="border border-border/80 bg-surface px-3.5 py-1 text-xs font-medium text-muted-foreground"
+            >
+              <Sparkles className="h-3 w-3 text-primary" />
+              Hackathon Starter Kit
+            </Badge>
+          </motion.div>
+
+          {/* Hero Display Headline */}
+          <motion.h1
+            variants={item}
+            className="text-5xl font-semibold tracking-[-0.035em] leading-[1.06] text-foreground sm:text-[64px]"
+          >
+            Build Fast.
+            <br />
+            <span className="text-primary">Ship Faster.</span>
+          </motion.h1>
+
+          {/* Subheadline */}
+          <motion.p
+            variants={item}
+            className="mx-auto max-w-xl text-lg font-normal leading-relaxed text-muted-foreground sm:text-[20px]"
+          >
+            A refined full-stack workspace with authentication, real-time messaging, and adaptive light and dark surfaces.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={item}
+            className="flex flex-wrap items-center justify-center gap-3 pt-2"
+          >
+            {user ? (
+              <>
+                <Link
+                  to="/chat"
+                  className={cn(
+                    buttonVariants({ size: 'lg' }),
+                    'rounded-full px-7 font-medium shadow-sm'
+                  )}
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  Open Messages
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <span className="px-2 text-sm text-muted-foreground">
+                  Signed in as{' '}
+                  <span className="font-medium text-foreground">{user.name}</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/register"
+                  className={cn(
+                    buttonVariants({ size: 'lg' }),
+                    'rounded-full px-7 font-medium shadow-sm'
+                  )}
+                >
+                  Get Started
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/login"
+                  className={cn(
+                    buttonVariants({ size: 'lg', variant: 'outline' }),
+                    'rounded-full px-7 font-medium'
+                  )}
+                >
+                  Sign In
+                </Link>
+              </>
+            )}
+          </motion.div>
+
+          {/* Stack Pills */}
+          <motion.div
+            variants={item}
+            className="flex flex-wrap justify-center gap-2 pt-3"
+          >
+            {stack.map((label) => (
+              <Badge
+                key={label}
+                variant="secondary"
+                className="border border-border/60 bg-surface/90 px-3 py-1 text-[11px] font-medium text-muted-foreground dark:bg-card"
+              >
+                {label}
+              </Badge>
+            ))}
+          </motion.div>
         </motion.div>
 
-        {/* Heading */}
-        <motion.h1
-          variants={item}
-          className="text-5xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-br from-foreground via-foreground/80 to-foreground/40 bg-clip-text text-transparent"
+        {/* Apple-style Bento Feature Grid */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="mt-16 grid w-full grid-cols-1 gap-5 md:grid-cols-3"
         >
-          Build Fast.
-          <br />
-          <span className="text-primary">Ship Faster.</span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p variants={item} className="text-muted-foreground text-lg max-w-xl mx-auto">
-          A production-ready full-stack setup with auth, real-time chat, and a beautiful UI — so you can focus on your idea.
-        </motion.p>
-
-        {/* Stack badges */}
-        <motion.div variants={item} className="flex flex-wrap gap-2 justify-center">
-          {stack.map((s) => (
-            <Badge key={s.label} variant={s.variant} className="text-xs">
-              {s.label}
-            </Badge>
+          {features.map((f) => (
+            <motion.div key={f.title} variants={item}>
+              <Card className="h-full border-border/80 bg-surface/80 py-0 shadow-apple-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-apple-md dark:bg-card dark:shadow-none dark:hover:border-white/15">
+                <CardContent className="p-7">
+                  <div
+                    className={cn(
+                      'mb-5 flex h-11 w-11 items-center justify-center rounded-2xl',
+                      f.bg
+                    )}
+                  >
+                    <f.icon className={cn('h-5 w-5', f.color)} />
+                  </div>
+                  <h3 className="mb-1.5 text-[17px] font-semibold tracking-tight text-foreground">
+                    {f.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {f.desc}
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </motion.div>
-
-        {/* CTA */}
-        <motion.div variants={item} className="flex gap-3 justify-center">
-          {user ? (
-            <>
-              <p className="flex items-center text-muted-foreground text-sm">
-                Welcome back,{' '}
-                <span className="text-foreground font-semibold ml-1">{user.name}</span>
-                &nbsp;👋
-              </p>
-              <Link to="/chat" className={cn(buttonVariants(), 'flex items-center gap-2')}>
-                <MessageSquare className="w-4 h-4" />
-                Open Chat
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link to="/register" className={cn(buttonVariants({ size: 'lg' }), 'flex items-center gap-1')}>
-                Get Started <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link to="/login" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
-                Sign In
-              </Link>
-            </>
-          )}
-        </motion.div>
-      </motion.div>
-
-      {/* Feature cards */}
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl mt-20"
-      >
-        {features.map((f) => (
-          <motion.div key={f.title} variants={item}>
-            <Card className="border-border bg-card/50 hover:bg-card hover:border-border/80 transition-all duration-200 group">
-              <CardContent className="p-5">
-                <div className={`w-10 h-10 rounded-xl ${f.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
-                  <f.icon className={`w-5 h-5 ${f.color}`} />
-                </div>
-                <h3 className="font-semibold text-foreground mb-1">{f.title}</h3>
-                <p className="text-sm text-muted-foreground">{f.desc}</p>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
-      </motion.div>
+      </div>
     </div>
   );
 };

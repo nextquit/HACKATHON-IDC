@@ -10,8 +10,8 @@ const ProtectedRoute = ({ children }: Props) => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      <div className="flex min-h-[calc(100vh-56px)] items-center justify-center bg-background">
+        <div className="h-7 w-7 animate-spin rounded-full border-[2.5px] border-primary border-t-transparent" />
       </div>
     );
   }
